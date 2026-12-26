@@ -1,0 +1,235 @@
+@import "tailwindcss";
+
+/* phones held sideways: very little vertical room */
+@custom-variant short (@media (max-height: 500px));
+
+/* Baloo Chettan 2 – bundled locally so Malayalam always renders, even offline */
+@font-face {
+  font-family: "Baloo Chettan 2";
+  font-weight: 500;
+  font-display: swap;
+  src: url("../node_modules/@fontsource/baloo-chettan-2/files/baloo-chettan-2-malayalam-500-normal.woff2") format("woff2");
+  unicode-range: U+0307, U+0323, U+0951-0952, U+0964-0965, U+0D00-0D7F, U+1CDA, U+1CF2, U+200C-200D, U+20B9, U+25CC, U+A830-A832;
+}
+@font-face {
+  font-family: "Baloo Chettan 2";
+  font-weight: 700;
+  font-display: swap;
+  src: url("../node_modules/@fontsource/baloo-chettan-2/files/baloo-chettan-2-malayalam-700-normal.woff2") format("woff2");
+  unicode-range: U+0307, U+0323, U+0951-0952, U+0964-0965, U+0D00-0D7F, U+1CDA, U+1CF2, U+200C-200D, U+20B9, U+25CC, U+A830-A832;
+}
+@font-face {
+  font-family: "Baloo Chettan 2";
+  font-weight: 800;
+  font-display: swap;
+  src: url("../node_modules/@fontsource/baloo-chettan-2/files/baloo-chettan-2-malayalam-800-normal.woff2") format("woff2");
+  unicode-range: U+0307, U+0323, U+0951-0952, U+0964-0965, U+0D00-0D7F, U+1CDA, U+1CF2, U+200C-200D, U+20B9, U+25CC, U+A830-A832;
+}
+@font-face {
+  font-family: "Baloo Chettan 2";
+  font-weight: 500;
+  font-display: swap;
+  src: url("../node_modules/@fontsource/baloo-chettan-2/files/baloo-chettan-2-latin-500-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-200B, U+200E-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Baloo Chettan 2";
+  font-weight: 700;
+  font-display: swap;
+  src: url("../node_modules/@fontsource/baloo-chettan-2/files/baloo-chettan-2-latin-700-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-200B, U+200E-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Baloo Chettan 2";
+  font-weight: 800;
+  font-display: swap;
+  src: url("../node_modules/@fontsource/baloo-chettan-2/files/baloo-chettan-2-latin-800-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-200B, U+200E-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@theme {
+  --font-sans: "Baloo Chettan 2", "Noto Sans Malayalam", "Nirmala UI", system-ui, sans-serif;
+  --color-ink: #1d1326;
+  --color-gold: #ffd21f;
+  --color-pooram: #d21f30;
+  --color-cream: #fff7e0;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+body {
+  margin: 0;
+  background: #1d1326;
+  color: #1d1326;
+  font-family: var(--font-sans);
+  overflow: hidden;
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-font-smoothing: antialiased;
+}
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* ---------- comic / anime UI kit ---------- */
+.comic {
+  border: 3px solid #1d1326;
+  border-radius: 12px;
+  box-shadow: 4px 4px 0 #1d1326;
+}
+.ink {
+  -webkit-text-stroke: 6px #1d1326;
+  paint-order: stroke fill;
+}
+.ink-sm {
+  -webkit-text-stroke: 4px #1d1326;
+  paint-order: stroke fill;
+}
+.logo {
+  color: #ffd21f;
+  -webkit-text-stroke: 0.14em #1d1326;
+  paint-order: stroke fill;
+  text-shadow: 0 0.07em 0 #d21f30, 0 0.13em 0 #1d1326;
+  line-height: 0.86;
+  letter-spacing: 0.01em;
+}
+.btn {
+  border: 3px solid #1d1326;
+  border-radius: 14px;
+  box-shadow: 0 6px 0 #1d1326;
+  font-weight: 800;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.15s ease;
+}
+.btn:hover {
+  filter: brightness(1.08);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 0 #1d1326;
+}
+.btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #1d1326;
+}
+.btn:focus-visible {
+  outline: 4px solid #ffffff;
+  outline-offset: 3px;
+}
+.halftone {
+  background-image: radial-gradient(rgba(29, 19, 38, 0.55) 22%, transparent 24%);
+  background-size: 9px 9px;
+}
+
+.speedlines {
+  position: absolute;
+  inset: -30%;
+  background: repeating-conic-gradient(from 0deg at 50% 46%, rgba(255, 255, 255, 0) 0deg 4.6deg, rgba(255, 255, 255, 0.75) 5deg 5.5deg, rgba(255, 255, 255, 0) 5.9deg 11deg);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 46%, transparent 30%, black 62%);
+  mask-image: radial-gradient(ellipse at 50% 46%, transparent 30%, black 62%);
+  animation: lines 0.36s steps(4) infinite;
+  pointer-events: none;
+}
+@keyframes lines {
+  to {
+    transform: rotate(11deg);
+  }
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.5) rotate(-4deg);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.08) rotate(1deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(0);
+    opacity: 1;
+  }
+}
+.pop {
+  animation: pop 0.35s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+@keyframes toast {
+  0% {
+    transform: translateY(20px) scale(0.5) rotate(-6deg);
+    opacity: 0;
+  }
+  12% {
+    transform: translateY(0) scale(1.12) rotate(-3deg);
+    opacity: 1;
+  }
+  20%,
+  78% {
+    transform: translateY(0) scale(1) rotate(-3deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-30px) scale(0.9) rotate(-3deg);
+    opacity: 0;
+  }
+}
+.toast {
+  animation: toast 1.9s ease-out both;
+}
+@keyframes kenburns {
+  0% {
+    transform: scale(1.04) translate(0, 0);
+  }
+  100% {
+    transform: scale(1.14) translate(-1.5%, -1%);
+  }
+}
+.kenburns {
+  animation: kenburns 16s ease-in-out infinite alternate;
+}
+@keyframes wobble {
+  0%,
+  100% {
+    transform: rotate(-2deg) scale(1);
+  }
+  50% {
+    transform: rotate(2deg) scale(1.04);
+  }
+}
+.wobble {
+  animation: wobble 1.6s ease-in-out infinite;
+}
+@keyframes danger {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.75;
+  }
+}
+.danger {
+  animation: danger 0.55s ease-in-out infinite;
+  box-shadow: inset 0 0 90px 30px rgba(210, 31, 48, 0.75);
+}
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+.floaty {
+  animation: floaty 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kenburns,
+  .wobble,
+  .floaty,
+  .speedlines {
+    animation: none;
+  }
+}
